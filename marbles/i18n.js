@@ -1,0 +1,66 @@
+// Every word on screen lives here. To add a language, copy a block and translate it.
+const en = {
+  name: 'English', locale: 'en-GB',
+  score: 'Score', best: 'Best', next: 'Next', hidden: 'hidden', credits: 'Credits', board: 'Board',
+  shuffle: 'Shuffle', remove: 'Remove 5', undo: 'Undo', menu: 'Menu',
+  cost: n => `${n} credits`,
+  levels: { beginner: 'Beginner', intermediate: 'Intermediate', expert: 'Expert' }, short: { intermediate: 'Intermed.' },
+  balls: ['empty', 'red', 'green', 'blue', 'turquoise', 'pink', 'yellow', 'rainbow', '8-ball'],
+  cell: (r, c, what) => `Row ${r}, column ${c}, ${what}`,
+  points: n => `${n} points`, cleared: n => `Board clear! +${n}`,
+  newBest: 'New best score!', full: 'The board is full', bonus: n => `Includes ${n} for unused credits.`,
+  playAgain: 'Play again', bestScores: 'Best scores', changeLevel: 'Change level', keepPlaying: 'Keep playing',
+  newGame: 'New game', howTo: 'How to play', back: 'Back', play: 'Play',
+  sound: on => `Sound: ${on ? 'on' : 'off'}`,
+  offline: 'Ready to play without internet', online: 'Not saved for offline play yet',
+  startTitle: level => `Start a new game: ${level}?`,
+  startText: n => `The game you are playing will end. Your score of ${n} is kept if it is one of your best.`,
+  startNew: 'Start new game',
+  levelText: 'Beginner has more rainbow balls. Expert has more 8-balls and hides the next three.',
+  installTitle: 'Put it on your Home Screen',
+  install: '<p>Tap the Share button in Safari (it may be behind the three dots), then choose <b>Add to Home Screen</b>.</p><p>Open it once from the new icon while you have internet. After that it works anywhere.</p>',
+  playHere: 'Play here for now',
+  help: {
+    goal: 'Line up five or more balls of one colour: across, down or diagonally. They vanish and you score.',
+    rules: ["Tap a ball, then tap a dotted square to move it there. Balls can't jump over others.",
+      "Every move that doesn't make a line adds three more balls.", 'The game ends when the board is full.'],
+    rainbow: 'Rainbow balls match any colour.', eight: '8-balls never match. They just get in the way.',
+    credits: 'Each line also earns a credit. Spend 2 to shuffle the board, or 5 to remove five random balls. Unused credits are worth 50 points each at the end.',
+    scoring: 'Five balls score 500, and longer lines score much more. Emptying the board scores 25,000.',
+  },
+}
+const ro = {
+  name: 'Română', locale: 'ro-RO',
+  score: 'Scor', best: 'Record', next: 'Urmează', hidden: 'ascunse', credits: 'Credite', board: 'Tablă de joc',
+  shuffle: 'Amestecă', remove: 'Scoate 5', undo: 'Anulează', menu: 'Meniu',
+  cost: n => `${n} credite`,
+  levels: { beginner: 'Începător', intermediate: 'Mediu', expert: 'Expert' }, short: {},
+  balls: ['liber', 'roșu', 'verde', 'albastru', 'turcoaz', 'roz', 'galben', 'curcubeu', 'bila 8'],
+  cell: (r, c, what) => `Rândul ${r}, coloana ${c}, ${what}`,
+  points: n => `${n} de puncte`, cleared: n => `Tablă goală! +${n}`,
+  newBest: 'Record nou!', full: 'Tabla s-a umplut', bonus: n => `Include ${n} de puncte pentru creditele nefolosite.`,
+  playAgain: 'Joacă din nou', bestScores: 'Cele mai bune scoruri', changeLevel: 'Schimbă nivelul', keepPlaying: 'Continuă jocul',
+  newGame: 'Joc nou', howTo: 'Cum se joacă', back: 'Înapoi', play: 'Joacă',
+  sound: on => `Sunet: ${on ? 'pornit' : 'oprit'}`,
+  offline: 'Merge și fără internet', online: 'Încă nu e salvat pentru joc fără internet',
+  startTitle: level => `Joc nou la nivelul ${level}?`,
+  startText: n => `Jocul de acum se va încheia. Scorul tău (${n}) se păstrează dacă e printre cele mai bune.`,
+  startNew: 'Începe un joc nou',
+  levelText: 'La Începător apar mai multe bile curcubeu. La Expert apar mai multe bile 8, iar următoarele trei bile sunt ascunse.',
+  installTitle: 'Pune jocul pe ecranul principal',
+  install: '<p>În Safari, apasă butonul de partajare (pătratul cu săgeată în sus; poate fi ascuns sub cele trei puncte), apoi alege <b>Adăugați la ecranul principal</b>.</p><p>Deschide jocul o dată de pe noua pictogramă cât timp ai internet. După aceea merge oriunde.</p>',
+  playHere: 'Joacă aici deocamdată',
+  help: {
+    goal: 'Aliniază cel puțin cinci bile de aceeași culoare: pe orizontală, pe verticală sau pe diagonală. Bilele dispar și primești puncte.',
+    rules: ['Apasă pe o bilă, apoi pe un pătrat cu punct ca să o muți acolo. Bilele nu pot sări peste altele.',
+      'După fiecare mutare care nu formează o linie apar încă trei bile.', 'Jocul se termină când tabla e plină.'],
+    rainbow: 'Bilele curcubeu se potrivesc cu orice culoare.', eight: 'Bilele 8 nu se potrivesc cu nimic. Doar încurcă.',
+    credits: 'Pentru fiecare linie primești și un credit. Cu 2 credite amesteci bilele, iar cu 5 scoți cinci bile la întâmplare. La final, fiecare credit nefolosit valorează 50 de puncte.',
+    scoring: 'Cinci bile aduc 500 de puncte, iar liniile mai lungi mult mai multe. Dacă golești tabla, primești 25.000 de puncte.',
+  },
+}
+export const LANGS = { en, ro }
+
+// The first language in the phone's own list that we have, else English.
+export const detect = (list = navigator.languages?.length ? navigator.languages : [navigator.language || 'en']) =>
+  list.map(l => l.toLowerCase().split('-')[0]).find(l => Object.hasOwn(LANGS, l)) || 'en'

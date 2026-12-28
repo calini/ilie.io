@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marble Lines</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c6c8cc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Marble Lines">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main>
+  <header>
+    <div class="panel led-box"><span data-t="score"></span><div id="score" class="led"></div></div>
+    <div class="panel led-box"><span data-t="best"></span><div id="best" class="led"></div></div>
+  </header>
+  <div class="bar"><strong id="level"></strong><span class="next"><span data-t="next"></span><span id="next"></span></span></div>
+  <div id="board" class="panel" role="group"></div>
+  <div class="rescues">
+    <button id="shuffle" class="key"><b data-t="shuffle"></b><small></small></button>
+    <div class="panel credits"><div id="credits" class="led"></div><span data-t="credits"></span></div>
+    <button id="remove" class="key"><b data-t="remove"></b><small></small></button>
+  </div>
+  <div class="tools">
+    <button id="undo" class="key"><b data-t="undo"></b></button>
+    <button id="menu" class="key"><b data-t="menu"></b></button>
+  </div>
+  <p id="live" class="sr" aria-live="polite"></p>
+</main>
+<dialog id="dlg"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
